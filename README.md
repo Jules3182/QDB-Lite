@@ -1,5 +1,6 @@
 # QDB-Lite
 ### A lightweight, self hosted database and service for your favorite quotes!
+<img width="2416" height="734" alt="2026-12-16-064044_hyprshot" src="https://github.com/user-attachments/assets/fde982e7-ac45-4793-9a7c-6c773b5570ab" />
 *Work in progress*
 
 # Overview:
@@ -14,7 +15,7 @@ It also has a management and viewing web interface on (by default) port 8080.
 - Light and Dark modes
 - Easy management of quotes
 
-## Whats next?
+## What's next?
 - Build out the categories system (Adding sorting by person, creating groups/topics, etc.)
 - Improve security
 - Expand on theming
