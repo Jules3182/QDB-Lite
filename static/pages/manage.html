@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Manage Quotes · QDB-Lite</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">QDB-Lite</a>
+    <nav aria-label="Main navigation"><a class="back-button" href="/library"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</a></nav>
+  </header>
+  <main class="admin-main">
+    <section id="login-panel" class="admin-panel">
+      <p class="eyebrow">Collection access</p>
+      <h1>Manage quotes</h1>
+      <p class="muted">Sign in with the service API token. Your sign-in stays in this browser tab and clears when you close it or sign out.</p>
+      <form id="login-form">
+        <label>API token<input id="login-token" type="password" autocomplete="current-password" required placeholder="Enter service token"></label>
+        <div class="form-actions"><button class="button button-dark" type="submit">Sign in</button><p id="login-message" role="status"></p></div>
+      </form>
+    </section>
+
+    <section id="editor-panel" hidden>
+      <div class="admin-heading"><div><p class="eyebrow">Collection access</p><h1>Manage quotes</h1></div><button id="logout-button" class="text-button" type="button">Sign out</button></div>
+      <div class="admin-grid">
+        <section class="admin-editor">
+          <p class="eyebrow">Quote details</p>
+          <h2 id="form-title">Add a quote</h2>
+          <form id="quote-form">
+            <label>Quote<textarea name="text" rows="4" required placeholder="The words worth keeping…"></textarea></label>
+            <label>Who said it<input name="author" required placeholder="Author"></label>
+            <div class="form-row"><label>Year <span class="optional">(optional)</span><input name="year" placeholder="e.g. 1963"></label><label>Source <span class="optional">(optional)</span><input name="source" placeholder="Book, speech, conversation…"></label></div>
+            <label>Notes <span class="optional">(optional)</span><textarea name="notes" rows="3" placeholder="A little context"></textarea></label>
+            <div class="form-actions"><button id="save-button" class="button button-dark" type="submit">Save quote <span aria-hidden="true"><i class="fa-solid fa-floppy-disk"></i></span></button><button id="cancel-edit" class="text-button" type="button" hidden>Cancel edit</button></div>
+            <p id="form-message" class="status-message" role="status"></p>
+          </form>
+        </section>
+        <section class="admin-library">
+          <div class="section-heading"><div><p class="eyebrow">Your collection</p><h2>Quotes</h2></div><span id="count" class="count"></span></div>
+          <div class="import-options">
+            <button id="toggle-import" class="button button-outline manage-import-toggle" type="button" aria-expanded="false">Import from URL</button>
+            <button id="toggle-local-import" class="button button-outline manage-import-toggle" type="button" aria-expanded="false">Import local CSV</button>
+          </div>
+          <form id="import-panel" class="import-panel" hidden>
+            <p class="muted">Import a public CSV with <code>text</code> (or <code>quote</code>) and <code>author</code> columns. Optional columns: <code>year</code>, <code>source</code>, <code>notes</code>. You can use another QDB-Lite server's <code>/api/quotes.csv</code> URL. Existing quote and author pairs are skipped.</p>
+            <label>CSV URL<input id="csv-url" type="url" required placeholder="https://example.com/quotes.csv"></label>
+            <div class="form-actions"><button id="import-button" class="button button-dark" type="submit">Import quotes<span aria-hidden="true"><i class="fa-solid fa-cloud-arrow-down"></i></span></button><p id="import-message" class="status-message" role="status"></p></div>
+          </form>
+          <form id="local-import-panel" class="import-panel" hidden>
+            <p class="muted">Choose a UTF-8 CSV file with <code>text</code> (or <code>quote</code>) and <code>author</code> columns. Optional columns: <code>year</code>, <code>source</code>, <code>notes</code>. Files are limited to 2 MiB and 5,000 rows.</p>
+            <label>CSV file<input id="csv-file" type="file" accept=".csv,text/csv" required></label>
+            <div class="form-actions"><button id="local-import-button" class="button button-dark" type="submit">Import File<span aria-hidden="true"><i class="fa-solid fa-file-import"></i></span></button><p id="local-import-message" class="status-message" role="status"></p></div>
+          </form>
+          <div id="quote-list" class="quote-list" aria-live="polite"></div>
+          <p id="empty-state" class="empty" hidden>No quotes yet. Add the first one with the form.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><span>QDB-Lite</span><div class="footer-right"><span><a href="/splash">Open kiosk view</a></span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"></button></div></footer>
+  <script src="/js/manage.js" defer></script>
+</body>
+</html>

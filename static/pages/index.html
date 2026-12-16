@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>QDB-Lite</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">QDB-Lite</a>
+    <nav aria-label="Main navigation"><a href="#quote">Quote of the day</a><a href="/library">Library</a><a class="manage-icon" href="/manage" aria-label="Manage quotes" title="Manage quotes"><i class="fa-solid fa-gears" aria-hidden="true"></i></a></nav>
+  </header>
+  <main>
+    <section id="quote" class="hero">
+      <p class="eyebrow">A thought for today...</p>
+      <blockquote id="daily-quote">Loading a little wisdom…</blockquote>
+      <p id="daily-author" class="attribution"></p>
+      <button id="random-button" class="button button-light" type="button">Surprise me <span aria-hidden="true"><i class="fa-regular fa-lightbulb"></i></span></button>
+    </section>
+    <section id="library" class="section home-library">
+      <div class="section-heading"><div><p class="eyebrow">Collected words</p><h1>From the library</h1></div><a class="see-more" href="/library">See the full library<span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a></div>
+      <div id="quote-list" class="quote-list" aria-live="polite"></div>
+      <p id="empty-state" class="empty" hidden>No quotes yet. <a href="/manage">Add the first one.</a></p>
+    </section>
+  </main>
+  <footer><span>QDB-Lite</span><div class="footer-right"><span><a href="/splash">Open kiosk view</a></span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"></button></div></footer>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

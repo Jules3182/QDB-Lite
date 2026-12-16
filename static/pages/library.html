@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>The Library · QDB-Lite</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">QDB-Lite</a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a class="manage-icon" href="/manage" aria-label="Manage quotes" title="Manage quotes"><i class="fa-solid fa-gears" aria-hidden="true"></i></a></nav>
+  </header>
+  <main class="library-page">
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">Collected words</p><h1>The library</h1></div><span id="count" class="count"></span></div>
+      <div class="library-tools"><a class="button button-dark" href="/api/quotes.csv">Export CSV <span aria-hidden="true"><i class="fa-solid fa-download"></i></span></a></div>
+      <div id="quote-list" class="quote-list" aria-live="polite"></div>
+      <p id="empty-state" class="empty" hidden>No quotes yet. <a href="/manage">Add the first one.</a></p>
+      <button id="load-more" class="button button-dark load-more" type="button" hidden>Load more quotes</button>
+    </section>
+  </main>
+  <footer><span>QDB-Lite</span><div class="footer-right"><span><a href="/splash">Open kiosk view</a></span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"></button></div></footer>
+  <script src="/js/library.js" defer></script>
+</body>
+</html>

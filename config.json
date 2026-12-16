@@ -1,0 +1,8 @@
+{
+  "ui": {
+    "default_theme": "light"
+  },
+  "kiosk": {
+    "rotation_seconds": 45
+  }
+}

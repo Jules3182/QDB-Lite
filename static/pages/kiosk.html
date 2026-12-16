@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Quote Kiosk · QDB-Lite</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="kiosk-page">
+  <main class="kiosk-main" id="kiosk">
+    <div class="kiosk-content" aria-live="polite">
+      <p class="eyebrow">QDB-Lite · A thought to keep</p>
+      <blockquote id="kiosk-quote">Finding a quote…</blockquote>
+      <p id="kiosk-author" class="attribution"></p>
+    </div>
+    <div class="kiosk-bottom-bar"><a class="kiosk-mark" href="/" aria-label="QDB-Lite home">QDB-Lite</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"></button></div>
+    <div class="kiosk-progress" role="progressbar" aria-label="Time until the next quote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="kiosk-progress-fill"></span></div>
+  </main>
+  <script src="/js/kiosk.js" defer></script>
+</body>
+</html>
