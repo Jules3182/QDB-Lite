@@ -20,60 +20,29 @@ It also has a management and viewing web interface on (by default) port 8080.
 - Improve security
 - Expand on theming
 - Set up a demo page so you can test it out live
-- One line curl deployment
 - Clean up docs, add pictures, etc.
 
 # Set Up (LXC):
 
-`deploy/install-lxc.sh` runs **inside** the container as root. It installs Python and CA certificates, copies the app to `/opt/qdb-lite`, creates a restricted `qdb-lite` service account and systemd unit, and stores configuration and SQLite data in `/etc/qdb-lite/` and `/var/lib/qdb-lite/`. The install script can be run again after an update; it preserves the token, config, and data while copying in the new app files and restarting the service.
-
-### 1. Create the LXC
-
-In Proxmox, create an unprivileged Debian 12/13 or Ubuntu container. One vCPU, 128 MiB RAM, and an 8 GiB root disk are plenty. Nesting isn't required. 
-*Allow inbound TCP port `8080` from your LAN in the Proxmox or guest firewall.*
-
-### 2. Copy the app and install
-*(I am working on a direct curl install right now to turn this into a one liner run on the host)*
-
-From the repository root on your workstation, archive the app without local database files and copy it to the LXC (**replace the address with the container's IP**):
+The quickest way to get set up is to run the bootstrap script as root. It installs into an existing LXC, or detects a Proxmox VE host and interactively creates a new LXC before installing. The PVE path offers DHCP or static IPv4, enables start-on-boot, and asks before creating the container.
 
 ```sh
-tar --exclude='.git' --exclude='data' --exclude='__pycache__' -czf /tmp/qdb-lite-lxc.tar.gz .
-scp /tmp/qdb-lite-lxc.tar.gz root@192.168.1.50:/tmp/
+curl -fsSL https://raw.githubusercontent.com/Jules3182/QDB-Lite/main/deploy/quick-install.sh | bash
 ```
 
-Open a shell in the container and run the installer:
+On a PVE host, the script prompts for the CT ID, hostname, Debian template, storage, bridge, disk, memory, CPU, and network mode. Defaults are 8 GiB disk, 128 MiB RAM, one core, and DHCP. For static IPv4, enter the address with CIDR prefix (i.e.  `192.168.1.50/24`), gateway, and DNS server (the DNS default is the gateway). The address and gateway must be valid IPv4 values in the same subnet. Review the summary and type `yes` to proceed. To use an existing LXC, run the same command from a root shell inside it; it must use systemd and Debian/Ubuntu with `apt-get`.
 
-```sh
-mkdir -p /tmp/qdb-lite-source
-tar -xzf /tmp/qdb-lite-lxc.tar.gz -C /tmp/qdb-lite-source
-cd /tmp/qdb-lite-source
-./deploy/install-lxc.sh
-```
+The installer installs Python and CA certificates, deploys the app to `/opt/qdb-lite`, creates a restricted service account, and enables the `qdb-lite` systemd service. It stores configuration and quote data in `/etc/qdb-lite/` and `/var/lib/qdb-lite/`. A random API token is generated and printed once; save it for signing into `/manage`. It is also stored in `/etc/qdb-lite/qdb-lite.env` with root-only permissions.
 
-The installer runs `apt-get`, generates a random API token if `QDB_API_TOKEN` was not supplied, enables the `qdb-lite` systemd service, and prints the generated token once. Save it for signing into `/manage`. It is also stored with root-only permissions in `/etc/qdb-lite/qdb-lite.env`.
-
-### 3. Open and verify QDB-Lite
-
-From a browser on your LAN, visit `http://192.168.1.50:8080`, then open **Manage quotes** and sign in with the token. Add a quote. From another machine, verify that the API returns JSON:
-
-```sh
-curl http://192.168.1.50:8080/api/quote
-```
-
-Use `systemctl status qdb-lite` to inspect service state and `journalctl -u qdb-lite -f` to follow logs. The service listens on all container interfaces at port 8080 by default. This setup uses plain HTTP; keep it on your trusted LAN for the test. Use a VPN or TLS reverse proxy before exposing it outside the home network.
+Open `http://<container-ip>:8080` from a browser on your LAN. Read-only API calls are public; quote writes require the generated bearer token. You may need to allow inbound TCP port `8080` through the guest and Proxmox firewalls. This setup uses plain HTTP, so keep it on a trusted LAN or place it behind a TLS reverse proxy before exposing it outside your home network.
 
 ### Updating
 
-Transfer a fresh source archive, unzip it, and run `./deploy/install-lxc.sh` again. The installer updates `/opt/qdb-lite`, reloads systemd, and restarts the service while preserving `/var/lib/qdb-lite/quotes.sqlite3`, `/etc/qdb-lite/config.json`, and the API token.
-
-If you want to make changes, edit `/etc/qdb-lite/config.json` for theme and kiosk defaults; edit `/etc/qdb-lite/qdb-lite.env` for the bind address or port, then restart with `systemctl restart qdb-lite`.
-
-*As the app gets built out more I will work on making deployments easier with less steps to help make it more accessible*
+Run the same one-line command again inside the existing LXC. It downloads the current `main` branch and updates the app while preserving the database, configuration, and API token. Back up `/var/lib/qdb-lite/` before future schema-changing upgrades.
 
 ## Run locally
 
-From inside of the directory:
+Clone the repo to your machine, then from inside the directory run:
 ```sh
 QDB_API_TOKEN='choose-a-long-secret' python3 app.py
 ```
